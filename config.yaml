@@ -1,0 +1,87 @@
+# Loan Prediction Project Configuration
+
+# Data Configuration
+data:
+  raw_data_path: "data/raw/loan_prediction.csv"
+  processed_data_path: "data/processed/processed_data.csv"
+  test_size: 0.2
+  random_state: 42
+
+# Preprocessing Configuration
+preprocessing:
+  handle_missing_values: true
+  missing_value_strategy:
+    numerical: "median"
+    categorical: "most_frequent"
+  encoding_method: "label_encoding"  # options: label_encoding, one_hot_encoding
+  scaling_method: "standard"  # options: standard, minmax, robust
+  feature_engineering: true
+
+# Model Configuration
+models:
+  logistic_regression:
+    enabled: true
+    params:
+      C: 1.0
+      max_iter: 1000
+
+  random_forest:
+    enabled: true
+    params:
+      n_estimators: 100
+      max_depth: 10
+      min_samples_split: 2
+      min_samples_leaf: 1
+
+  svm:
+    enabled: true
+    params:
+      C: 1.0
+      kernel: "rbf"
+      gamma: "scale"
+
+  xgboost:
+    enabled: true
+    params:
+      n_estimators: 100
+      max_depth: 6
+      learning_rate: 0.1
+      subsample: 0.8
+
+  lightgbm:
+    enabled: true
+    params:
+      n_estimators: 100
+      max_depth: -1
+      learning_rate: 0.1
+      num_leaves: 31
+
+# Training Configuration
+training:
+  cross_validation_folds: 5
+  early_stopping_rounds: 10
+  eval_metric: "auc"
+
+# Evaluation Configuration
+evaluation:
+  metrics:
+    - "accuracy"
+    - "precision"
+    - "recall"
+    - "f1"
+    - "roc_auc"
+  plot_confusion_matrix: true
+  plot_roc_curve: true
+  plot_feature_importance: true
+
+# API Configuration
+api:
+  host: "0.0.0.0"
+  port: 8000
+  debug: true
+
+# Web App Configuration
+web_app:
+  title: "Loan Approval Prediction System"
+  theme: "light"
+  sidebar_state: "expanded"
